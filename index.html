@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Terraform with AWS</title>
+</head>
+<body>
+        <div class="centered-text">
+
+        <h1>Deploying Metabase on EC2 with RDS over VPC peering using Terraform</h1>
+        
+        <img class="myImage" src="anew-project.gif" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+        
+        <h2>Project Overview:</h2>
+        <p>In this project, I designed and deployed a secure, production style cloud architecture on AWS using Terraform as my Infrastructure as Code tool. The solution consisted of two Virtual Private Clouds (VPCs): one hosting an EC2 instance running Metabase, and another hosting a private RDS MySQL database. I connected the two environments using VPC peering, ensuring that the application could query the database while keeping the database isolated from the public internet. <br> 
+         <br> The EC2 instance was provisioned in a public subnet with an Internet Gateway, allowing me to access Metabase through its web interface. The RDS instance was deployed in private subnets across multiple Availability Zones, following best practices for high availability and security. Security groups were carefully configured so that only the EC2 instance could reach the database on port 3306, while Metabase itself was exposed on port 3000 for user access. <br>
+         <br> Using Terraform gave me full control and repeatability over the entire stack. Instead of manually clicking through the AWS console, I defined every resource VPCs, subnets, route tables, peering connections, security groups, EC2, and RDS in code. This meant I could destroy and recreate the environment consistently, track changes in version control, and avoid configuration drift. Terraform outputs also provided immediate visibility into critical connection details like the EC2 public IP and RDS endpoint, making testing and integration seamless.</p>
+        <h3>Architecture Overview</h3>
+        <p>- VPC1 (App): Public subnet, Internet Gateway, EC2 running Metabase. <br>
+           - VPC2 (Data): Private subnets across 2 AZs, RDS MySQL, no public access. <br>
+           - VPC peering: Bidirectional routes between VPC CIDRs. <br>
+           - Security groups: Least-privilege rules allowing EC2→RDS only. <br>
+           - Terraform: Modular resources and outputs for clean operations.</p>
+
+         <h3>Steps taken to complets this project :</h3>
+            <h4>1. Provision networking and peering</h4>
+            <img class="myImage" src="Screenshot (1).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+             <br>
+            <img class="myImage" src="Screenshot (2).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+             <br>
+            <img class="myImage" src="Screenshot (3).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (4).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <p>- Created two VPCs with non-overlapping CIDR blocks <br>
+               - Set up public and private subnets in respective VPCs <br>
+               - Configured Internet Gateway for public subnet <br>
+               - Established VPC peering connection and updated route tables</p>
+            <br>
+            <h4>2. Provision RDS (private)</h4>
+            <img class="myImage" src="Screenshot (5).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <img class="myImage" src="Screenshot (6).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <p>- Created RDS subnet group using private subnets <br>
+               - Deployed RDS MySQL instance in private subnets <br>
+               - Configured security group to allow EC2 access on port 3306 only</p>
+            <br>
+            <h4>3. Provision EC2 and install Metabase</h4>
+            <img class="myImage" src="Screenshot (7).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (8).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (9).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <p>- Deployed EC2 instance in public subnet with IGW <br>
+               - Configured security group to allow inbound on port 3000 (Metabase) and SSH <br>
+               - Used user data script to install Docker and run Metabase container <br>
+               - Verified Metabase container is running and accessible</p>
+            <br>
+            <h4>4. Apply, test and connect</h4>
+            <img class="myImage" src="Screenshot (10).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (11).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (12).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (13).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (14).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (15).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (16).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (17).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (18).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (19).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (20).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (21).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (22).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (23).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+            <br>
+            <img class="myImage" src="Screenshot (24).png" alt="Terraform" style="transition: transform 0.3s ease;" height="50%" width="50%">
+
+            <p>- Applied Terraform configuration to create all resources <br>
+               - Tested connectivity from EC2 to RDS using MySQL client <br>
+               - Accessed Metabase web interface via EC2 public IP on port 3000 <br>
+               - Configured Metabase to connect to RDS database using endpoint</p>
+            <br>
+            <h3>Conclusion:</h3>
+            <p>This project successfully demonstrated the deployment of a secure, production-style architecture on AWS using Terraform. By leveraging VPC peering, I was able to isolate the database while still allowing the application to function properly. The use of Infrastructure as Code ensured that the environment could be easily recreated and managed over time. This setup provides a solid foundation for running Metabase in a secure and scalable manner.</p>
+              
+
+           
+            </div>
+
+        <script src="javascript.js" charset="utf-8" ></script>
+
+</body>
+
+</html>
